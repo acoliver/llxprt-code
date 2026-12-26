@@ -87,6 +87,36 @@ export function resolveAliasEnvApiKey(
   return sanitized === '' ? undefined : sanitized;
 }
 
+
+/**
+ * Whether an alias may reuse the shared OpenAI API key.
+ *
+ * Aliases that declare their own `apiKeyEnv` are expected to use that
+ * credential. If they also point at a non-OpenAI base URL, reusing the shared
+ * OpenAI key would disclose it to a different service, so fall back only when
+ * the alias has no dedicated key or targets the OpenAI endpoint itself.
+ */
+function aliasMayUseSharedOpenAIKey(
+  entry: ProviderAliasEntry,
+  openaiBaseUrl: string | undefined,
+): boolean {
+  const aliasBaseUrl = entry.config['base-url']?.trim();
+  if (!aliasBaseUrl || !entry.config.apiKeyEnv) {
+    return true;
+  }
+  const normalize = (value: string): string | null => {
+    try {
+      const url = new URL(value);
+      return `${url.protocol}//${url.host}${url.pathname.replace(/\/+$/, '')}`;
+    } catch {
+      return null;
+    }
+  };
+  const expected = normalize(openaiBaseUrl ?? 'https://api.openai.com/v1');
+  const actual = normalize(aliasBaseUrl);
+  return expected !== null && actual === expected;
+}
+
 export type AliasAwareBaseProvider = {
   authResolver?: {
     updateConfig?: (config: {
@@ -329,8 +359,10 @@ export function createOpenAIAliasProvider(
     aliasProviderConfig.defaultModel = entry.config.defaultModel;
   }
 
+  const sharesOpenAIKey = aliasMayUseSharedOpenAIKey(entry, openaiBaseUrl);
   const aliasApiKey =
-    resolveAliasEnvApiKey(entry, authOnlyEnabled) ?? openaiApiKey;
+    resolveAliasEnvApiKey(entry, authOnlyEnabled) ??
+    (sharesOpenAIKey ? openaiApiKey : undefined);
 
   const provider = new OpenAIProvider(
     aliasApiKey ?? undefined,
@@ -339,7 +371,7 @@ export function createOpenAIAliasProvider(
     entry.config.modelDefaults ?? [],
   );
 
-  enforceAliasAuthOnly(provider, authOnlyEnabled);
+  enforceAliasAuthOnly(provider, authOnlyEnabled || !sharesOpenAIKey);
 
   overrideAliasDefaultModel(provider, entry);
   overrideStaticModels(provider, entry);
@@ -380,8 +412,10 @@ export function createOpenAIResponsesAliasProvider(
     aliasProviderConfig.defaultModel = entry.config.defaultModel;
   }
 
+  const sharesOpenAIKey = aliasMayUseSharedOpenAIKey(entry, openaiBaseUrl);
   const aliasApiKey =
-    resolveAliasEnvApiKey(entry, authOnlyEnabled) ?? openaiApiKey;
+    resolveAliasEnvApiKey(entry, authOnlyEnabled) ??
+    (sharesOpenAIKey ? openaiApiKey : undefined);
 
   const provider = new OpenAIResponsesProvider(
     aliasApiKey ?? undefined,
@@ -392,7 +426,7 @@ export function createOpenAIResponsesAliasProvider(
     entry.alias,
   );
 
-  enforceAliasAuthOnly(provider, authOnlyEnabled);
+  enforceAliasAuthOnly(provider, authOnlyEnabled || !sharesOpenAIKey);
 
   overrideAliasDefaultModel(provider, entry);
   overrideStaticModels(provider, entry);
@@ -430,8 +464,10 @@ export function createOpenAIVercelAliasProvider(
     aliasProviderConfig.defaultModel = entry.config.defaultModel;
   }
 
+  const sharesOpenAIKey = aliasMayUseSharedOpenAIKey(entry, openaiBaseUrl);
   const aliasApiKey =
-    resolveAliasEnvApiKey(entry, authOnlyEnabled) ?? openaiApiKey;
+    resolveAliasEnvApiKey(entry, authOnlyEnabled) ??
+    (sharesOpenAIKey ? openaiApiKey : undefined);
 
   const provider = new OpenAIVercelProvider(
     aliasApiKey ?? undefined,
@@ -439,7 +475,7 @@ export function createOpenAIVercelAliasProvider(
     aliasProviderConfig,
   );
 
-  enforceAliasAuthOnly(provider, authOnlyEnabled);
+  enforceAliasAuthOnly(provider, authOnlyEnabled || !sharesOpenAIKey);
 
   overrideAliasDefaultModel(provider, entry);
   overrideStaticModels(provider, entry);
