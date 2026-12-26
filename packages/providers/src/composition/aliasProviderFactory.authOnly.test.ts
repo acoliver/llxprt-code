@@ -221,7 +221,6 @@ describe('alias provider factories under authOnly', () => {
     });
   });
 
-
   describe('does not leak the shared OpenAI key to third-party aliases', () => {
     it('refuses OPENAI_API_KEY for an alias that declares its own key and external base URL', async () => {
       process.env.OPENAI_API_KEY = '***';

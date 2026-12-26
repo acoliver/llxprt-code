@@ -87,7 +87,6 @@ export function resolveAliasEnvApiKey(
   return sanitized === '' ? undefined : sanitized;
 }
 
-
 /**
  * Whether an alias may reuse the shared OpenAI API key.
  *
