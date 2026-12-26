@@ -39,6 +39,7 @@ duplicating it.
 | `makora`        | `nvidia/Kimi-K2.6-NVFP4`     |
 | `fireworks`     | `fireworks/minimax-m3`       |
 | `openrouter`    | `nvidia/nemotron-nano-9b-v2` |
+| `martllm`       | `deepseek/deepseek-v4.1-flash` |
 | `cerebras-code` | `qwen-3-coder-480b`          |
 | `mistral`       | `mistral-large-latest`       |
 | `litellm`       | `gpt-4o`                     |

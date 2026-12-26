@@ -58,6 +58,7 @@ page; the table below lists only the stable alias and authentication details.
 | Makora                     | `makora`        | API key (`MAKORA_API_KEY`)     |
 | Fireworks                  | `fireworks`     | API key (`FIREWORKS_API_KEY`)  |
 | OpenRouter                 | `openrouter`    | API key (`OPENROUTER_API_KEY`) |
+| MartLLM                    | `martllm`       | API key (`MARTLLM_API_KEY`)    |
 | Cerebras Code              | `cerebras-code` | API key (`CEREBRAS_API_KEY`)   |
 | Mistral                    | `mistral`       | API key (`MISTRAL_API_KEY`)    |
 | LiteLLM (gateway)          | `litellm`       | API key (`LITELLM_API_KEY`)    |

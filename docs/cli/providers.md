@@ -22,6 +22,7 @@ LLxprt Code ships with aliases for these providers — just use `/provider <name
 | Mistral                       | `mistral`       | mistral-large-latest               | API key              |
 | Cerebras Code                 | `cerebras-code` | qwen-3-coder-480b                  | API key              |
 | OpenRouter                    | `openrouter`    | nvidia/nemotron-nano-9b-v2         | API key              |
+| MartLLM                       | `martllm`       | deepseek/deepseek-v4.1-flash       | API key              |
 | Fireworks                     | `fireworks`     | fireworks/minimax-m3               | API key              |
 | Makora                        | `makora`        | nvidia/Kimi-K2.6-NVFP4             | API key              |
 | Ollama Cloud                  | `ollama-cloud`  | kimi-k2.6                          | API key              |
