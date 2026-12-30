@@ -87,7 +87,6 @@ export const TEST_SHARDS: readonly ShardDefinition[] = [
       'mcp',
       'lsp',
       'test-utils',
-      'a2a-server',
       'vscode-ide-companion',
     ],
   },

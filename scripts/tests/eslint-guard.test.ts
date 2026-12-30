@@ -7404,7 +7404,6 @@ describe('scanPackageTypeScriptSuppressions (#2189)', () => {
     'packages/storage/src',
     'packages/auth/src',
     'packages/settings/src',
-    'packages/a2a-server/src',
   ];
 
   for (const pkg of tsGuardedPackages) {
@@ -8529,33 +8528,6 @@ describe('packages/policy directive cleanup (#2122)', () => {
     expect(
       policyEntries,
       'Legacy policy entries: ' + policyEntries.join(', '),
-    ).toEqual([]);
-  });
-});
-
-describe('packages/a2a-server directive cleanup (#2123)', () => {
-  const a2aSrcDir = join(repoRoot, 'packages', 'a2a-server', 'src');
-
-  it('has zero inline ESLint disable/enable directives', () => {
-    const offenders = scanPackageDirectives(a2aSrcDir, '2123').map(
-      (v) => `${v.file}:${v.lineNumber}`,
-    );
-    expect(offenders, 'Found directives: ' + offenders.join(', ')).toEqual([]);
-  });
-
-  it('is not listed in completedDirectiveCleanupScopes', () => {
-    const completed = extractScopeArray('completedDirectiveCleanupScopes');
-    expect(completed).not.toContain('packages/a2a-server/src/**/*.{ts,tsx}');
-  });
-
-  it('is no longer in legacyDirectiveCleanupScopes', () => {
-    const legacy = extractScopeArray('legacyDirectiveCleanupScopes');
-    const a2aEntries = legacy.filter((e) =>
-      e.startsWith('packages/a2a-server'),
-    );
-    expect(
-      a2aEntries,
-      'Legacy a2a-server entries: ' + a2aEntries.join(', '),
     ).toEqual([]);
   });
 });

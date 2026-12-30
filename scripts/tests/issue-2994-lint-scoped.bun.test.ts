@@ -371,7 +371,7 @@ describe('issue-2994 changed-files mode (real hermetic temporary git repos)', ()
       '--dry-run',
     ]);
     expect(result.status).toBe(0);
-    // reverseClosure('core') = {a2a-server, agents, auth, cli, mcp,
+    // reverseClosure('core') = {agents, auth, cli, mcp,
     // providers, test-utils, tools, zed-acp}: auth/mcp/tools join via their
     // test-only imports of test-utils (which itself imports core), and
     // test-utils imports core directly. ide-integration and
@@ -380,7 +380,6 @@ describe('issue-2994 changed-files mode (real hermetic temporary git repos)', ()
     // core.
     expect(extractScopedTargets(result.stdout)).toStrictEqual([
       'integration-tests',
-      'packages/a2a-server',
       'packages/agents',
       'packages/auth',
       'packages/cli',

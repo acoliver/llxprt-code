@@ -384,7 +384,7 @@ function collectInternalPackages(workCopy) {
 /**
  * Assert the release-bound CLI manifest has exact version specs for every
  * PUBLISHED internal dependency (no file:/workspace:/link:). Non-NPM workspace
- * packages (policy, test-utils, a2a-server) are intentionally left as file:
+ * packages (policy, test-utils) are intentionally left as file:
  * refs by bind-release-deps because they are never published to the registry;
  * the real release pipeline resolves them at publish time. This is the
  * release-integrity contract that distinguishes the real release artifact

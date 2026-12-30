@@ -354,7 +354,6 @@ bun run lint
 ### Project Structure
 
 - `packages/`: Contains the individual sub-packages of the project.
-  - `a2a-server`: A2A server implementation for LLxprt Code. (Experimental)
   - `cli/`: The command-line interface.
   - `core/`: The core backend logic for LLxprt Code.
   - `test-utils`: Utilities for creating and cleaning temporary file systems for

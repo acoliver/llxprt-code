@@ -158,7 +158,7 @@ describe('affected-test-shards selector — transitive reverse closure', () => {
     const { selectAffectedShards } = await loadSelector();
     // storage is imported by many packages transitively:
     // settings→storage, telemetry→storage, auth(declared but no AST)...
-    // core→storage→{mcp,settings,telemetry,tools,...}→{cli,agents,providers,a2a-server}
+    // core→storage→{mcp,settings,telemetry,tools,...}→{cli,agents,providers}
     const result = selectAffectedShards({
       event: PR_EVENT,
       changedPaths: ['packages/storage/src/index.ts'],
@@ -176,8 +176,7 @@ describe('affected-test-shards selector — transitive reverse closure', () => {
       event: PR_EVENT,
       changedPaths: ['packages/core/src/config/configConstructor.ts'],
     });
-    // core is imported by cli, agents, providers, mcp(rest), a2a-server(rest),
-    // ide-integration(rest via test)
+    // Core consumers include CLI, agents, providers, MCP and IDE integration.
     expect(result.selectedShards).toContain('cli');
     expect(result.selectedShards).toContain('agents');
     expect(result.selectedShards).toContain('providers');

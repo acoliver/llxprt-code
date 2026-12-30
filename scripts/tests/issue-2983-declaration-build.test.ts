@@ -394,7 +394,6 @@ describe('issue #2983 — build scripts', () => {
       'packages/cli/tsconfig.json',
       'packages/agents/tsconfig.json',
       'packages/ide-integration/tsconfig.json',
-      'packages/a2a-server/tsconfig.json',
     ]) {
       expect(readRepoFile(configPath)).not.toContain('llxprt-code-lsp');
     }
@@ -559,6 +558,5 @@ describe('issue #2983 — CI keeps the build off the test path', () => {
     const comment = ci.slice(startIndex, endIndex);
     expect(comment).toContain('cli -> tools');
     expect(comment).toContain('core -> mcp');
-    expect(comment).toContain('a2a-server -> settings/storage/tools');
   });
 });

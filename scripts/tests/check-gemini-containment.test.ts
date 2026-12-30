@@ -272,7 +272,7 @@ function buildCleanTree(): FixtureTree {
     'packages/core/test/models/__fixtures__/mock-data.ts',
     `export const googleProvider = {\n  id: 'google',\n  npm: '${SDK}',\n};\n`,
   );
-  tree.write('packages/a2a-server/src/messages.ts', A2A_MESSAGES_SOURCE);
+  tree.write('packages/protocol-fixture/src/messages.ts', A2A_MESSAGES_SOURCE);
   tree.write('scripts/tool.ts', 'export const tool = 1;\n');
   return tree;
 }
@@ -438,7 +438,7 @@ describe('gemini-containment gate — fixture layers', () => {
     const tree = buildCleanTree();
     const result = runContainmentScan(tree.root);
     expect(
-      result.violations.filter((v) => v.file.includes('a2a-server')),
+      result.violations.filter((v) => v.file.includes('protocol-fixture')),
     ).toEqual([]);
     expect(scanSourceForSdkImports('messages.ts', A2A_MESSAGES_SOURCE)).toEqual(
       [],

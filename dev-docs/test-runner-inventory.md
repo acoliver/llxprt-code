@@ -28,7 +28,6 @@ wiring assertions).
 
 | Root                          | Bun-native files | Primary runner                    |
 | ----------------------------- | ---------------- | --------------------------------- |
-| packages/a2a-server           | 22               | Bun (shared runner)               |
 | packages/agents (src)         | 354              | Bun (`run-bun-tests.ts`)          |
 | packages/agents (test-bun)    | 6                | Bun (shared runner)               |
 | packages/auth                 | 43               | Bun (`run-bun-tests.ts`)          |
@@ -113,14 +112,6 @@ to the shared runner
 which resolves files by discovery and gives one isolated process per file; a
 few predate it and call `bun test` directly, and `cli`/`core`/`agents`/`auth`
 run their own bespoke `run-bun-tests.ts`.
-
-### packages/a2a-server
-
-**Command:** `bun ../../scripts/run_bun_tests.ts --workspace a2a-server --junit junit.xml`
-
-All 22 test files are Bun-native. Uses a storage-isolation preload that calls
-`isolateStorageRoots()` before any test module imports Storage, plus the
-workspace preload.
 
 ### packages/agents
 
@@ -348,7 +339,7 @@ it.
 Every workspace now runs its full suite under Bun (see the bespoke runners for
 `cli`, `core`, `agents`, `auth` and the shared runner for the rest, including
 `lsp`).
-`settings`, `ide-integration`, `vscode-ide-companion`, `a2a-server`, `policy`,
+`settings`, `ide-integration`, `vscode-ide-companion`, `policy`,
 `telemetry`, `test-utils`, `scripts/tests`, `evals` and `integration-tests`
 were migrated by #2847, which also deleted their `vitest.config.ts` files.
 Vitest was fully removed by #2970 (configs, deps, escape-hatch scripts, and

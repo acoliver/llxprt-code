@@ -130,7 +130,6 @@
     "scripts/tests/runtime-state-boundary.test.ts",
     "scripts/tests/runtime-state-mutation-boundary.test.ts",
     "scripts/tests/runtime-source-discovery.test.ts",
-    "scripts/tests/a2a-package-entries.test.ts",
     "scripts/tests/mcp-standalone-consumer.test.ts",
     "scripts/tests/mcp-standalone-ci.test.ts",
     "scripts/tests/mcp-standalone-distribution-fixture.ts",

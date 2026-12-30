@@ -182,7 +182,7 @@ Each row must include:
 Notes:
 
 - **Chronological order** means ascending by upstream commit date (oldest first).
-- "Areas" should be a short comma-separated summary like `core`, `cli`, `integration-tests`, `docs`, `a2a-server`, `policy`, etc.
+- "Areas" should be a short comma-separated summary like `core`, `cli`, `integration-tests`, `docs`, `policy`, etc.
 - If a commit is "docs only", that does _not_ automatically mean SKIP; decide based on relevance and whether it documents features we have/want.
 - **Rationale must cite evidence from the code audit** — not just the commit subject. For example: "SKIP — diff adds `ClearcutLogger.logHookEvent()` calls; LLxprt removed ClearcutLogger" rather than just "SKIP — telemetry".
 

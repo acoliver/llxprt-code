@@ -165,10 +165,6 @@ export const BUN_TEST_ROOTS: readonly BunTestRoot[] = [
     ],
   },
   {
-    root: 'a2a-server',
-    preload: ['bun-preload-storage-isolation.ts'],
-  },
-  {
     root: 'agents',
     directories: ['test-bun'],
     preload: ['test-setup-storage-isolation.ts'],
