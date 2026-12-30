@@ -510,7 +510,6 @@ describe('test-exclusion-scanner — repository invariants (#3161)', () => {
 
   it('graduated packages have zero test opt-outs', () => {
     const graduated = [
-      'packages/a2a-server/tsconfig.json',
       'packages/policy/tsconfig.json',
       'packages/storage/tsconfig.json',
       'packages/ide-integration/tsconfig.json',

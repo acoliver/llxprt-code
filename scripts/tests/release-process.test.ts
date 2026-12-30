@@ -22,7 +22,6 @@ import type { WorkflowStep } from './typed-test-helpers.ts';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const NON_NPM_RELEASE_PACKAGES = new Set([
   '@vybestack/llxprt-code-test-utils',
-  '@vybestack/llxprt-code-a2a-server',
   'llxprt-code-vscode-ide-companion',
 ]);
 
@@ -149,9 +148,6 @@ describe('scripts/version.ts', () => {
     ]);
     expect(versionedReleasePackages()).not.toContain(
       '@vybestack/llxprt-code-test-utils',
-    );
-    expect(versionedReleasePackages()).not.toContain(
-      '@vybestack/llxprt-code-a2a-server',
     );
     expect(versionTs).toContain('versionedWorkspacePathsFromRootWorkspaces');
     expect(versionTs).toContain('isVersionedReleasePackage');

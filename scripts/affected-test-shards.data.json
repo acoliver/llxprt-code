@@ -18,7 +18,6 @@
     "mcp": "rest",
     "lsp": "rest",
     "test-utils": "rest",
-    "a2a-server": "rest",
     "vscode-ide-companion": "rest",
     "zed-acp": "rest"
   },
@@ -32,7 +31,6 @@
     "scripts": 270
   },
   "importEdges": {
-    "a2a-server": ["agents", "core", "mcp", "storage"],
     "agents": [
       "auth",
       "core",
@@ -93,7 +91,6 @@
     ]
   },
   "testOnlyEdges": {
-    "a2a-server": [],
     "agents": ["test-utils"],
     "auth": ["test-utils"],
     "agent-core": [],

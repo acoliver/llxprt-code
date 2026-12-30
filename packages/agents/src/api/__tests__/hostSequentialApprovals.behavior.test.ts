@@ -7,8 +7,8 @@
 /**
  * Non-CLI host contract for sequential approval boundaries on a live stream.
  *
- * A host that embeds the public Agent facade (the a2a server is the reference
- * host) cannot subscribe-and-forget confirmations: it must surface each
+ * A host that embeds the public Agent facade cannot subscribe and forget.
+ * It must surface each
  * confirmation to its own user, pause stream consumption at that boundary,
  * resolve the confirmation out-of-band via `tools.respondToConfirmation`, and
  * resume iterating the SAME stream object. This pins that contract for a

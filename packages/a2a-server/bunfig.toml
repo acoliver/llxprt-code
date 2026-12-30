@@ -1,5 +1,0 @@
-[test]
-preload = [
-  "./bun-preload-storage-isolation.ts",
-  "../../scripts/tests/browser-launch-guard.ts",
-]

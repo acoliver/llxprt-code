@@ -26,7 +26,6 @@ const FORBIDDEN_DEPS = [
   '@vybestack/llxprt-code-providers',
   '@vybestack/llxprt-code',
   '@vybestack/llxprt-code-tools',
-  '@vybestack/llxprt-code-a2a-server',
 ];
 
 const MOVED_SYMBOLS = [

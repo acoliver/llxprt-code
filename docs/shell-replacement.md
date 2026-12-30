@@ -67,7 +67,7 @@ This gives you command substitution where it's safe while preventing unexpected 
 
 ## Runtime Compatibility
 
-The PowerShell grammar (`tree-sitter-pwsh`) loads under the **Bun** runtime — the shipped CLI runtime — where it is stable. Under **Node** (used by core library consumers, A2A, and other server paths), the PowerShell WASM causes a V8 out-of-memory crash at process shutdown. To prevent this, the codebase uses an `isBunRuntime()` guard so that:
+The PowerShell grammar (`tree-sitter-pwsh`) loads under the **Bun** runtime — the shipped CLI runtime — where it is stable. Under **Node** (used by core library consumers and other server paths), the PowerShell WASM causes a V8 out-of-memory crash at process shutdown. To prevent this, the codebase uses an `isBunRuntime()` guard so that:
 
 - **Bun**: Both Bash and PowerShell grammars load. PowerShell structural validation works.
 - **Node**: Only the Bash grammar loads. PowerShell validation **fails closed** with a truthful diagnostic (`PowerShell command rejected because the structural parser is unavailable`). PowerShell commands are never silently accepted without validation.

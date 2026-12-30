@@ -14,7 +14,6 @@ import {
   readdirSync,
   rmSync,
   symlinkSync,
-  writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
@@ -83,45 +82,6 @@ describe('issue #3161 production build configs', () => {
         true,
       );
       expectNoTestArtifacts(join(packageDirectory, 'dist'));
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  }, 120_000);
-
-  it('A2A emits runtime and declarations without test artifacts on repeated disposable builds', () => {
-    const disposableRoot = join(repoRoot, 'tmp');
-    mkdirSync(disposableRoot, { recursive: true });
-    const root = mkdtempSync(join(disposableRoot, 'issue3161-a2a-build-'));
-    const outputDirectory = join(root, 'dist');
-    const configPath = join(root, 'tsconfig.json');
-    try {
-      writeFileSync(
-        configPath,
-        JSON.stringify({
-          extends: join(
-            repoRoot,
-            'packages',
-            'a2a-server',
-            'tsconfig.build.json',
-          ),
-          compilerOptions: {
-            incremental: false,
-            outDir: outputDirectory,
-          },
-        }),
-      );
-
-      for (let build = 0; build < 2; build++) {
-        rmSync(outputDirectory, { recursive: true, force: true });
-        run(['bun', 'x', 'tsc', '--project', configPath], repoRoot);
-        expect(
-          existsSync(join(outputDirectory, 'a2a-server', 'index.js')),
-        ).toBe(true);
-        expect(
-          existsSync(join(outputDirectory, 'a2a-server', 'index.d.ts')),
-        ).toBe(true);
-        expectNoTestArtifacts(outputDirectory);
-      }
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

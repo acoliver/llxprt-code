@@ -181,7 +181,7 @@ function assertExactVersions(deps) {
         spec.startsWith('workspace:') ||
         spec.startsWith('link:'))
     ) {
-      // Non-NPM internal packages (test-utils, a2a-server, vscode-companion)
+      // Non-NPM internal packages (test-utils, vscode-companion)
       // are intentionally left as file: refs by bind-release-deps because
       // they are never published to the registry. They are resolved by the
       // real release pipeline at publish time, so a file: spec here is not a

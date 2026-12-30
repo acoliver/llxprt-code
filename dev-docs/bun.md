@@ -592,7 +592,7 @@ runs the native Bun test files in isolated processes via
 `scripts/run_bun_tests.ts`:
 
 ```json
-"test:bun": "bun ../../scripts/run_bun_tests.ts --workspace a2a-server"
+"test:bun": "bun ../../scripts/run_bun_tests.ts --workspace providers"
 ```
 
 The isolation (one fresh Bun process per test file) preserves the same
@@ -707,10 +707,10 @@ still executed by both `npm run test` and the `bun scripts/test.ts` orchestrator
 bun scripts/run_bun_tests.ts
 
 # Single workspace (exact root name)
-bun scripts/run_bun_tests.ts --workspace a2a-server
+bun scripts/run_bun_tests.ts --workspace providers
 
 # Or through a migrated workspace's package script
-npm run test:bun --workspace @vybestack/llxprt-code-a2a-server
+npm run test:bun --workspace @vybestack/llxprt-code-providers
 ```
 
 ### Test roots (`scripts/bun-test-roots.ts`)

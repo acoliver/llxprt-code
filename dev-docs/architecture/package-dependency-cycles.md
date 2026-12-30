@@ -52,7 +52,7 @@ MCP declares its `McpHostServices` contract in
 browser and authentication-factory capabilities to each MCP owner explicitly.
 There is no process-global host registration step.
 
-The CLI, A2A server and public Agent API construct their MCP owners with the host
+The CLI and public Agent API construct their MCP owners with the host
 operations for that instance. MCP's standalone defaults remain usable when an
 owner has no host-supplied capability: feedback goes to the debug logger, and
 browser opening rejects so the manual OAuth URL flow can continue. The fallback

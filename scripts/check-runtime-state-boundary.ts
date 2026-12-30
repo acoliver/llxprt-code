@@ -94,7 +94,6 @@ export const productionPolicy: AuditPolicy = {
   entryManifest: productionEntryManifest,
   compilerProjects: [
     ...[
-      'a2a-server/tsconfig.json',
       'agents/tsconfig.noemit.json',
       'auth/tsconfig.json',
       'agent-core/tsconfig.json',
@@ -117,7 +116,6 @@ export const productionPolicy: AuditPolicy = {
   ],
   sourceRoots: [
     ...[
-      'a2a-server',
       'agents',
       'auth',
       'agent-core',
@@ -281,7 +279,7 @@ export const productionPolicy: AuditPolicy = {
       file: 'packages/providers/src/BaseProvider.ts',
       declaration: 'BaseProvider.activeCallContext',
       reason:
-        'Per-provider call-option scope carries NormalizedGenerateChatOptions during generation; it does not select an active runtime identity. No other provider ALS declaration is exempt. The derived ALS roots still include a2a-server request cancellation.',
+        'Per-provider call-option scope carries NormalizedGenerateChatOptions during generation; it does not select an active runtime identity. No other provider ALS declaration is exempt.',
     },
     {
       file: 'packages/core/src/storage/local-media-store-persistence.ts',

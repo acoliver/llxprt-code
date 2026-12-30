@@ -25,7 +25,6 @@ import {
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const NON_NPM_RELEASE_PACKAGES = new Set([
   '@vybestack/llxprt-code-test-utils',
-  '@vybestack/llxprt-code-a2a-server',
   'llxprt-code-vscode-ide-companion',
 ]);
 

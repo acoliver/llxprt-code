@@ -8,34 +8,18 @@
  * Bun-based bundling for distributable artifacts.
  * Replaces the retired `esbuild.config.js`.
  *
- * Two targets are produced when this script runs as the main module:
- *
- *  1. `packages/a2a-server/dist/a2a-server.mjs` — the self-contained a2a-server
- *     artifact consumed by release/packaging workflows.
- *  2. `packages/cli/bundle/llxprt.js` — a prebuilt CLI bundle (issue #2999).
- *     The published package ships raw TypeScript, so Bun resolves, transpiles,
- *     and evaluates the whole module graph on *every* launch. Building that
- *     graph once at publish time and shipping the artifact removes the
- *     per-launch cost; see issue #2999 for current benchmark numbers.
- *     TypeScript remains the source of truth; the bundle is a gitignored
- *     publish artifact, never committed.
- *
- * The build configs are exported so tests can build the CLI bundle directly
- * (proving externals resolve and the artifact launches) without triggering the
- * a2a-server build. Top-level execution is guarded by `import.meta.main`.
+ * Builds `packages/cli/bundle/llxprt.js` — a prebuilt CLI bundle (issue #2999).
+ * The published package ships raw TypeScript, so Bun resolves, transpiles,
+ * and evaluates the whole module graph on *every* launch. Building that
+ * graph once at publish time and shipping the artifact removes the
+ * per-launch cost; see issue #2999 for current benchmark numbers.
+ * TypeScript remains the source of truth; the bundle is a gitignored
+ * publish artifact, never committed.
  */
 
-import {
-  copyFileSync,
-  existsSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-} from 'node:fs';
-import { createRequire } from 'node:module';
+import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { portableTiktokenPlugin } from './portable-tiktoken-plugin.js';
 import { stageCliBundleAssets } from './copy_bundle_assets.js';
 import { releaseSourceEmittedSiblingPlugin } from './source-emitted-sibling-resolution.js';
 
@@ -50,7 +34,6 @@ export { collectAliasAssets } from './copy_bundle_assets.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-const require = createRequire(import.meta.url);
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8'));
 const sourceFirstPlugin = releaseSourceEmittedSiblingPlugin(root);
 
@@ -119,11 +102,6 @@ export const EXTERNALS = [
  * package, where no package manager guarantees it resolves.
  *
  * Enforced by `scripts/tests/issue-3055-cli-externals-ownership.bun.test.ts`.
- *
- * This list is deliberately separate from `EXTERNALS`: the a2a-server bundle is
- * a self-contained artifact that inlines its dependencies and already
- * neutralises tiktoken via `portableTiktokenPlugin`, so forcing these external
- * there would break that strategy.
  */
 export const CLI_DIRNAME_DEPENDENT_EXTERNALS = [
   // Locates tiktoken_bg.wasm via __dirname; throws "Missing tiktoken_bg.wasm"
@@ -139,32 +117,6 @@ export const CLI_DIRNAME_DEPENDENT_EXTERNALS = [
   // degrades CLI localisation.
   'yargs',
 ] as const;
-
-const tiktokenWasmSource = require.resolve('@dqbd/tiktoken/tiktoken_bg.wasm');
-
-// a2a-server bundle: packages/a2a-server/src/http/server.ts -> dist/a2a-server.mjs
-const a2aServerConfig: Parameters<typeof Bun.build>[0] = {
-  target: 'node',
-  format: 'esm',
-  conditions: ['production'],
-  external: EXTERNALS,
-  plugins: [portableTiktokenPlugin, sourceFirstPlugin],
-  loader: { '.node': 'file' },
-  minify: true,
-  splitting: false,
-  sourcemap: 'none',
-  define: {
-    'process.env.CLI_VERSION': JSON.stringify(pkg.version),
-    'process.env.NODE_ENV': '"production"',
-  },
-  entrypoints: ['packages/a2a-server/src/http/server.ts'],
-  outdir: 'packages/a2a-server/dist',
-  naming: 'a2a-server.mjs',
-  // a2a-server does not import bare 'module'. A static import avoids
-  // Top-Level Await while still exposing require/__filename/__dirname in the
-  // bundled output.
-  banner: `import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); globalThis.__filename = require('url').fileURLToPath(import.meta.url); globalThis.__dirname = require('path').dirname(globalThis.__filename);`,
-};
 
 /**
  * Directory the published CLI bundle is written to. Single source of truth for
@@ -350,49 +302,6 @@ function describeBuildLogs(logs: readonly unknown[]): string {
 }
 
 /**
- * Runs a Bun.build target and exits non-zero on any failure (rejected promise
- * or `success === false`), surfacing diagnostics. Stale artifacts must never be
- * shipped downstream, so both failure modes are fatal.
- */
-async function buildOrFail(
-  config: Parameters<typeof Bun.build>[0],
-  label: string,
-): Promise<Bun.BuildOutput> {
-  const result: Bun.BuildOutput | Error = await Bun.build(config).catch(
-    (error: unknown): Error =>
-      error instanceof Error ? error : new Error(String(error)),
-  );
-
-  if (result instanceof Error || result.success === false) {
-    console.error(
-      result instanceof Error
-        ? `${label} build failed: ${describeBuildFailure(result)}`
-        : `${label} build completed with errors: ${describeBuildLogs(result.logs ?? [])}`,
-    );
-    process.exit(1);
-  }
-  return result;
-}
-
-/**
- * Builds the a2a-server artifact plus its tiktoken asset.
- */
-async function buildA2aServer(): Promise<readonly string[]> {
-  const a2aResult = await buildOrFail(a2aServerConfig, 'a2a-server');
-
-  const tiktokenBundleAsset = join(
-    root,
-    'packages/a2a-server/dist/tiktoken_bg.wasm',
-  );
-  copyFileSync(tiktokenWasmSource, tiktokenBundleAsset);
-
-  return [
-    ...a2aResult.outputs.map((o) => `${o.path}=${o.size}`),
-    tiktokenBundleAsset,
-  ];
-}
-
-/**
  * Removes every entry in the bundle directory except the just-emitted build
  * outputs, leaving a clean slate for asset staging.
  *
@@ -437,9 +346,6 @@ export function assertInkMemoryRetentionPatch(rootDir: string = root): void {
 
 /**
  * Builds the prebuilt CLI bundle only (issue #2999).
- *
- * Kept separately invocable so `prepack` can produce the shipped bundle
- * without paying for the unrelated a2a-server build.
  *
  * Throws on failure rather than calling `process.exit`, because this is
  * exported for tests: a build failure must surface as a reportable assertion
@@ -501,26 +407,10 @@ export function dependenciesInstalled(rootDir: string = root): boolean {
   return existsSync(join(rootDir, 'node_modules'));
 }
 
-async function runBuilds(argv: readonly string[]): Promise<void> {
-  const cliOnly = argv.includes('--cli-only');
-  const a2aOnly = argv.includes('--a2a-only');
-
-  if (cliOnly && a2aOnly) {
-    console.error(
-      'bun-build.config: --cli-only and --a2a-only are mutually exclusive.',
-    );
-    process.exit(1);
-  }
-
+async function runBuilds(): Promise<void> {
   requireDependenciesInstalled();
 
-  const artifacts: string[] = [];
-  if (!cliOnly) {
-    artifacts.push(...(await buildA2aServer()));
-  }
-  if (!a2aOnly) {
-    artifacts.push(...(await buildCliBundle()));
-  }
+  const artifacts = await buildCliBundle();
 
   // Diagnostics go to stderr: this script runs as `prepack`, and anything on
   // stdout corrupts `npm pack --json` output for downstream parsers.
@@ -534,7 +424,7 @@ if (import.meta.main) {
   // buildCliBundle throws rather than exiting (so tests can catch it), so the
   // CLI entry point is where a build failure is turned into a non-zero exit.
   try {
-    await runBuilds(process.argv.slice(2));
+    await runBuilds();
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exit(1);

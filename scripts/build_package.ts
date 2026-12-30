@@ -26,9 +26,8 @@ import { join } from 'node:path';
  *
  * Who reads `packages/*\/dist`:
  *
- *  - **Type resolution does.** Three workspace tsconfigs map cross-workspace
- *    imports at `dist/*.d.ts` (cli -> tools, core -> mcp, and a2a-server ->
- *    settings/storage/tools), so type-aware lint and `tsc --noEmit` need those
+ *  - **Type resolution does.** Workspace tsconfigs map cross-workspace
+ *    imports at `dist/*.d.ts` (cli -> tools and core -> mcp), so type-aware lint and `tsc --noEmit` need those
  *    declarations on disk.
  *  - **npm consumers of the published library packages do.** Every workspace
  *    except the CLI declares `main: dist/index.js` and ships `dist`, so a Node

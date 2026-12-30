@@ -6,7 +6,7 @@
 
 /**
  * Issue #3536: typecheck must not depend on prior build output. Workspace
- * resolution maps cli -> tools, core -> mcp, and a2a -> storage to dist
+ * resolution maps cli -> tools and core -> mcp to dist
  * declarations, so those declarations must be regenerated before checking.
  * Reading the real root package.json pins the command callers actually run.
  */

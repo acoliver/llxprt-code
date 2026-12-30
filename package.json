@@ -22,7 +22,6 @@
     "packages/agents",
     "packages/zed-acp",
     "packages/cli",
-    "packages/a2a-server",
     "packages/test-utils",
     "packages/vscode-ide-companion"
   ],
@@ -55,7 +54,6 @@
   "scripts": {
     "prestart": "bun run generate",
     "start": "bun --preload ./scripts/dev-env.ts packages/cli/index.ts",
-    "start:a2a-server": "CODER_AGENT_PORT=41242 npm run start --workspace @vybestack/llxprt-code-a2a-server",
     "debug": "cross-env DEBUG=1 bun --inspect-brk scripts/start.ts",
     "deflake": "bun scripts/deflake.ts",
     "deflake:test:integration:sandbox:none": "npm run deflake -- --command='npm run test:integration:sandbox:none'",
@@ -105,7 +103,6 @@
     "lint:runtime-deps": "bun scripts/check-runtime-dependency-declarations.ts",
     "check:runtime-boundary": "bun scripts/check-runtime-state-boundary.ts",
     "check:ambient-runtime-symbols": "bun scripts/tests/ambient-runtime-symbols-guard.ts",
-    "lint:a2a-boundary": "bun scripts/check-a2a-import-boundary.ts",
     "lint:gemini-containment": "bun scripts/check-gemini-containment.ts",
     "lint:legacy-paths": "bun scripts/check-legacy-paths.ts",
     "lint:no-vitest": "bun scripts/check-no-vitest.ts",

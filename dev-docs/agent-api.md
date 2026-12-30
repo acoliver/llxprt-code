@@ -28,7 +28,6 @@ methods, event contract) is documented in the
 - The runtime-vs-app-service internal boundary.
 - The current sequence model internals.
 - The settings and config projection internals.
-- The A2A server follow-up work.
 
 ## Entry package and the `core → agents` cycle avoidance
 
@@ -426,41 +425,6 @@ The following claims in this document were verified against source during the
 - `PolicyDecision` values (`ASK_USER`, not `ASK`) — confirmed in
   `packages/policy/src/types.ts` (line 7).
 - Subpath exports — confirmed in `packages/agents/package.json`.
-
-## A2A server follow-up
-
-**Status:** Next release work. Issue `#2204` enforces the public-API boundary
-for the interactive CLI and non-interactive prompt mode — the two primary
-near-term clients. The A2A server (`packages/a2a-server`) is intentionally out
-of scope for that release because it was ported from upstream incompletely and
-needs holistic follow-up work.
-
-### Current state (not yet migrated)
-
-- The A2A server does not consume the high-level public `Agent` surface
-  (`createAgent` / `fromConfig` / `agent.stream` / `agent.chat`). Instead it
-  imports the lower-level `AgentClient` directly and constructs its own `Config`
-  internally via `executor.ts` (`getConfig()`).
-- It bypasses the `createAgent`/`fromConfig` composition root that the CLI and
-  the replaceable-client smoke test use, so it does not yet benefit from the
-  single-agent / single-`ProviderManager` ownership invariants enforced by the
-  public API.
-
-### Next-release work
-
-1. Migrate `packages/a2a-server/src/agent/executor.ts` and
-   `task-runtime-helpers.ts` to construct the agent via the public
-   `createAgent` / `fromConfig` API rather than instantiating `AgentClient` and
-   building a `Config` directly.
-2. Drive task execution through `agent.stream()` / `agent.chat()` and consume
-   the typed `AgentEvent` stream, instead of the bespoke executor loop.
-3. Add an A2A-specific import-boundary guard analogous to
-   `scripts/check-cli-import-boundary.ts` once the A2A server is migrated.
-
-The import-boundary choices in `#2204` (public root + `app-service.js` allowed;
-deep runtime construction forbidden for CLI clients) do not block future A2A
-adoption — the same public surface is available to the A2A server once its port
-is completed.
 
 ## Tradeoffs
 

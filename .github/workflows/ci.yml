@@ -386,7 +386,6 @@ jobs:
       - name: 'Run CLI import-boundary guard'
         run: |-
           npm run lint:cli-boundary
-          npm run lint:a2a-boundary
 
       - name: 'Run agent-core import-boundary guard'
         run: npm run lint:agent-core-boundary
@@ -462,10 +461,10 @@ jobs:
         run: |-
           npm run lint:settings-sync
 
-      # Build must run BEFORE the type-aware lint: three workspace tsconfigs
-      # map cross-workspace imports to `dist/*.d.ts` — cli -> tools, core -> mcp,
-      # and a2a-server -> settings/storage/tools — so tsserver (projectService)
-      # needs the compiled declarations on disk to resolve types. Under npm
+      # Build must run BEFORE the type-aware lint: workspace tsconfigs
+      # map cross-workspace imports to `dist/*.d.ts` — cli -> tools and core -> mcp —
+      # so tsserver (projectService) needs the compiled declarations on disk.
+      # Under npm
       # `npm ci`'s postinstall builds implicitly; under `bun install` (whose
       # postinstall only symlinks, see scripts/postinstall.cjs) it does not, so
       # the build is explicit here.

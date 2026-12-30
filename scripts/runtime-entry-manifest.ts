@@ -11,7 +11,6 @@ import {
 } from './runtime-source-discovery.js';
 
 export const productionPackages = [
-  'a2a-server',
   'agents',
   'auth',
   'agent-core',
@@ -48,11 +47,7 @@ const memoryEntries = [
   (name) =>
     `scripts/memory/installed-${name}${name === 'preload' ? '' : '-entry'}.ts`,
 );
-const bundleEntries = [
-  'packages/a2a-server/src/http/server.ts',
-  'packages/cli/index.ts',
-  ...memoryEntries,
-];
+const bundleEntries = ['packages/cli/index.ts', ...memoryEntries];
 
 function bundleEntry(
   entry: ts.Expression,
@@ -146,8 +141,6 @@ export const productionEntryManifest: EntryManifest = {
     'packages/cli/scripts/verify-sandbox-runtime.ts',
   ],
   generated: {
-    'packages/a2a-server/dist/a2a-server.mjs':
-      'packages/a2a-server/src/http/server.ts',
     'packages/vscode-ide-companion/dist/extension.cjs':
       'packages/vscode-ide-companion/src/extension.ts',
   },

@@ -7,7 +7,7 @@
 /**
  * @issue:2329 — CLI-side access to the shared safety-classifier refusal
  * notice. Re-exported from core so there is a single source of truth for the
- * notice text across the CLI, the headless CLI, and the a2a-server.
+ * notice text across the interactive and headless CLI.
  */
 import { REFUSAL_NOTICE_MESSAGE } from '@vybestack/llxprt-code-core';
 

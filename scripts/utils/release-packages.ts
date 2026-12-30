@@ -13,7 +13,6 @@ export const NON_NPM_RELEASE_PACKAGES: ReadonlySet<string> = new Set([
   // Keep private workspace packages explicit so their release-binding behavior is
   // covered even if their package metadata changes before publish wiring exists.
   '@vybestack/llxprt-code-test-utils',
-  '@vybestack/llxprt-code-a2a-server',
   // Published as a VSIX, not an NPM package.
   'llxprt-code-vscode-ide-companion',
 ]);
