@@ -221,6 +221,34 @@ describe('alias provider factories under authOnly', () => {
     });
   });
 
+  describe('does not leak the shared OpenAI key to third-party aliases', () => {
+    it('refuses OPENAI_API_KEY for an alias that declares its own key and external base URL', async () => {
+      process.env.OPENAI_API_KEY = '***';
+      delete process.env.MARTLLM_API_KEY;
+      const entry: ProviderAliasEntry = {
+        alias: 'MartLLM',
+        config: {
+          baseProvider: 'openai',
+          'base-url': 'https://api.martllm.com/v1/',
+          apiKeyEnv: 'MARTLLM_API_KEY',
+        },
+        filePath: '/virtual/martllm.config',
+        source: 'builtin',
+      };
+      const provider = createOpenAIAliasProvider(
+        entry,
+        undefined,
+        undefined,
+        {},
+        false,
+      );
+      const auth = await resolveAliasAuth(
+        provider as unknown as AliasAuthProbe,
+        runtimeSettings,
+      );
+      expect(auth).toStrictEqual({ authenticated: false, method: null });
+    });
+  });
   describe('leaves environment credentials alone when authOnly is off', () => {
     it('authenticates an openai alias from OPENAI_API_KEY', async () => {
       process.env.OPENAI_API_KEY = 'sk-ambient-openai';
